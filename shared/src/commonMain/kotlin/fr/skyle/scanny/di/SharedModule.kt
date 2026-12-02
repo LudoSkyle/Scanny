@@ -44,6 +44,7 @@ val sharedModule = module {
             watchScannedCodeUseCase = get(),
             watchCreationUseCase = get(),
             recordCreationUseCase = get(),
+            parseContentUseCase = get(),
             timeZone = get(),
         )
     }

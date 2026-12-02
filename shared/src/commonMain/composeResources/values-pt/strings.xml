@@ -59,6 +59,8 @@
     <string name="clear">Limpar</string>
     <string name="clear_history">Limpar o histórico</string>
     <string name="clear_history_question">Limpar o histórico?</string>
+    <string name="clipboard_not_allowed">O Scanny não foi autorizado a ler a área de transferência</string>
+    <string name="clipboard_pasted">Colado da área de transferência</string>
     <string name="code_count">%1$d códigos</string>
     <string name="code_family">Código</string>
     <string name="code_formats">Formatos de código</string>
@@ -315,6 +317,7 @@
     <string name="no_code_in_image">Nenhum código encontrado nesta imagem</string>
     <string name="no_creation_yet">Nenhuma criação ainda</string>
     <string name="no_scan_yet">Nenhuma leitura ainda</string>
+    <string name="no_text_in_clipboard">A área de transferência não contém texto</string>
     <string name="not_set">Não definido</string>
     <string name="note">Observação</string>
     <string name="occurrences">Número de vezes</string>
@@ -331,6 +334,7 @@
     <string name="pass_codes_in_front_of_camera">Passe os códigos na frente da câmera</string>
     <string name="password">Senha</string>
     <string name="password_identifier">Identificador da senha</string>
+    <string name="paste_from_clipboard">Colar da área de transferência</string>
     <string name="payment">Pagamento</string>
     <string name="period">Período</string>
     <string name="period_in_seconds">Período em segundos</string>

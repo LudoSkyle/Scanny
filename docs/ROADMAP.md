@@ -77,8 +77,8 @@ Chaque lot est livré par une pull request vers `develop` (voir la section Git d
       champs en cartes titrées, les plus rares repliés, un exemple sous la valeur d'un code-barres,
       les valeurs des exemples de la FAQ en police à chasse fixe
 - Version 2.1.0 (décidée le 2026-12-02) :
-  - [ ] Créer un code depuis le presse-papiers : le texte copié prend le type que le parseur lui
-        reconnaît, sinon il devient un texte
+  - [x] Créer un code depuis le presse-papiers : le texte copié prend le type que le parseur lui
+        reconnaît, sinon il devient un texte *(bouton « Coller » de l'éditeur, le collage annulable)*
   - [ ] Choisir un SVG comme logo, si le rendu le permet sur les deux plateformes
   - [x] Un logo qui n'est pas carré, centré dans sa marge blanche et sans être déformé
 - Version future, nouveaux types de contenu, lus puis créés (décidé le 2026-11-23, pour plus tard) :

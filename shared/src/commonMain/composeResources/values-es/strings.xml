@@ -59,6 +59,8 @@
     <string name="clear">Borrar</string>
     <string name="clear_history">Borrar el historial</string>
     <string name="clear_history_question">¿Borrar el historial?</string>
+    <string name="clipboard_not_allowed">Scanny no tiene permiso para leer el portapapeles</string>
+    <string name="clipboard_pasted">Pegado desde el portapapeles</string>
     <string name="code_count">%1$d códigos</string>
     <string name="code_family">Código</string>
     <string name="code_formats">Formatos de código</string>
@@ -315,6 +317,7 @@
     <string name="no_code_in_image">No se encontró ningún código en esta imagen</string>
     <string name="no_creation_yet">Aún no hay creaciones</string>
     <string name="no_scan_yet">Aún no hay escaneos</string>
+    <string name="no_text_in_clipboard">El portapapeles no contiene texto</string>
     <string name="not_set">Sin especificar</string>
     <string name="note">Nota</string>
     <string name="occurrences">Número de veces</string>
@@ -331,6 +334,7 @@
     <string name="pass_codes_in_front_of_camera">Pasa los códigos frente a la cámara</string>
     <string name="password">Contraseña</string>
     <string name="password_identifier">Identificador de la contraseña</string>
+    <string name="paste_from_clipboard">Pegar desde el portapapeles</string>
     <string name="payment">Pago</string>
     <string name="period">Periodo</string>
     <string name="period_in_seconds">Periodo en segundos</string>
