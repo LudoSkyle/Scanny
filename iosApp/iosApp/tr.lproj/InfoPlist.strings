@@ -1,2 +1,2 @@
-"NSCameraUsageDescription" = "Scanny, kodları taramak için kamerayı kullanır.";
+"NSCameraUsageDescription" = "Scanny, kamerayı doğrulttuğunuz QR kodlarını ve barkodları okumak için kullanır; örneğin bir afişteki QR kodunun web sitesini açmak veya bir ürünün barkodundaki numarayı okumak için. Görüntüler cihazınızda analiz edilir, asla kaydedilmez veya gönderilmez.";
 "NSPhotoLibraryAddUsageDescription" = "Scanny, kaydettiğiniz kodların görsellerini fotoğraflarınızda saklar.";

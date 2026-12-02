@@ -1,2 +1,2 @@
-"NSCameraUsageDescription" = "Scanny 使用相机来扫码。";
+"NSCameraUsageDescription" = "Scanny 使用相机读取你对准的二维码和条形码，例如打开海报上二维码中的网站，或读取商品条形码上的编号。图像仅在你的设备上分析，绝不会被保存或发送。";
 "NSPhotoLibraryAddUsageDescription" = "Scanny 会将你保存的码的图片存入你的照片。";

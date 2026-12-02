@@ -1,2 +1,2 @@
-"NSCameraUsageDescription" = "Scanny usa la fotocamera per scansionare i codici.";
+"NSCameraUsageDescription" = "Scanny usa la fotocamera per leggere i codici QR e i codici a barre che inquadri, ad esempio per aprire il sito web di un codice QR su un manifesto o leggere il numero del codice a barre di un prodotto. Le immagini vengono analizzate sul tuo dispositivo e non vengono mai registrate né inviate.";
 "NSPhotoLibraryAddUsageDescription" = "Scanny conserva nelle tue foto le immagini dei codici che salvi.";

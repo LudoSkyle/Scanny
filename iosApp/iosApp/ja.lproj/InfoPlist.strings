@@ -1,2 +1,2 @@
-"NSCameraUsageDescription" = "Scannyはコードをスキャンするためにカメラを使用します。";
+"NSCameraUsageDescription" = "Scannyは、カメラを向けたQRコードやバーコードを読み取るためにカメラを使用します。たとえば、ポスターのQRコードからWebサイトを開いたり、商品のバーコードの番号を読み取ったりできます。画像は端末上で解析され、保存や送信されることはありません。";
 "NSPhotoLibraryAddUsageDescription" = "Scannyは保存したコードの画像を写真に追加します。";
