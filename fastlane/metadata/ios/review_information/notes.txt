@@ -1,1 +1,5 @@
 Scanny needs no account. Point the camera at any QR code or barcode to scan it, or create one with the + button of the scan screen.
+
+Demo codes: the attached image demo-codes.png holds a website, a Wi-Fi network, a contact card and a text in QR codes, and a Code 128 barcode, all fictitious. Show it on another screen or print it, then point the scan screen at a code. It can also be saved to Photos and read with "Scan an image" on the scan screen, without the camera.
+
+Bitcoin: Scanny does not facilitate any exchange of Bitcoin or of any other cryptocurrency. It only reads and creates the standard "bitcoin:" payment request QR code (BIP 21: an address, an optional amount, label and message), as it does for a website or a contact. It holds no wallet, no key and no funds, sends no transaction and offers no buying, selling or exchange: its "Open in a wallet" button only hands the bitcoin: link to a wallet app the user has installed.

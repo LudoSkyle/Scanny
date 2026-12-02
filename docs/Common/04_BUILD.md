@@ -144,6 +144,11 @@ catalogue, dont les accesseurs typés n'existent pas dans `buildSrc`.
   publication l'envoie avec l'app ; elle se change par une pull request. Les notes d'une release GitHub
   sont `fastlane/release_notes/X.Y.md` ; celles des testeurs (Firebase App Distribution, TestFlight),
   `fastlane/release_notes/X.Y-testers.txt`, en français, prises quand le workflow n'en donne pas.
+- **L'App Review a de quoi scanner** : `fastlane/review/demo-codes.png`, des codes fictifs (site, Wi-Fi,
+  contact, texte, code-barres) que dessine `fastlane/review/demo-codes.swift`, part en pièce jointe
+  des informations de review à chaque envoi de la fiche iOS. Sans elle, fastlane supprime la pièce
+  jointe : elle ne s'ajoute jamais à la main dans App Store Connect. Les notes de review
+  (`review_information/notes.txt`) disent comment s'en servir.
 - **Une version suit toujours le même chemin** : Release and Publish la publie aux testeurs (piste
   interne, App Store Connect sans review), puis Promote la passe à tous, sans rien reconstruire : ce
   qui sort est ce qui a été testé.
