@@ -6,6 +6,7 @@ import co.touchlab.kermit.Logger
 import fr.skyle.scanny.domain.model.BarcodeFormat
 import fr.skyle.scanny.domain.model.CodeStyle
 import fr.skyle.scanny.domain.payload.toRawValue
+import fr.skyle.scanny.domain.usecase.creation.ParseContentUseCase
 import fr.skyle.scanny.domain.usecase.creation.RecordCreationUseCase
 import fr.skyle.scanny.domain.usecase.creation.WatchCreationUseCase
 import fr.skyle.scanny.domain.usecase.scan.WatchScannedCodeUseCase
@@ -20,6 +21,7 @@ import fr.skyle.scanny.ui.screen.createcode.ui.mapper.logoBlocker
 import fr.skyle.scanny.ui.screen.createcode.ui.mapper.qrContentSize
 import fr.skyle.scanny.ui.screen.createcode.ui.mapper.toBarcodeContent
 import fr.skyle.scanny.ui.screen.createcode.ui.mapper.toCreationForm
+import fr.skyle.scanny.ui.screen.createcode.ui.mapper.toPastedCreationForm
 import fr.skyle.scanny.ui.screen.createcode.ui.model.CodePreview
 import fr.skyle.scanny.ui.screen.createcode.ui.model.CodeRefusal
 import fr.skyle.scanny.ui.screen.createcode.ui.model.ContentSize
@@ -46,6 +48,7 @@ class CreateCodeViewModel(
     private val watchScannedCodeUseCase: WatchScannedCodeUseCase,
     private val watchCreationUseCase: WatchCreationUseCase,
     private val recordCreationUseCase: RecordCreationUseCase,
+    private val parseContentUseCase: ParseContentUseCase,
     private val timeZone: TimeZone,
 ) : ViewModel() {
 
@@ -58,6 +61,9 @@ class CreateCodeViewModel(
 
     // The customization before it was reset, until it changes again: undoing the reset brings it back
     private var styleBeforeReset: CodeStyle? = null
+
+    // The content before a text was pasted over it, until it changes again: undoing the paste brings it back
+    private var formBeforePaste: CreationForm? = null
 
     init {
         // Filled once with the code it opens on, then the user's
@@ -95,8 +101,43 @@ class CreateCodeViewModel(
         if (kind == CreationKind.EVENT) this else copy(eventTimeZone = timeZone.id)
 
     fun onFormChanged(form: CreationForm) {
+        formBeforePaste = null
         _uiState.update { uiState ->
             uiState.copy(form = form).withDerivedState()
+        }
+    }
+
+    // The text of the clipboard read as the content of the code, in the format being created. Without the
+    // spaces and the line breaks around it, that a copy often takes along: a link followed by one would
+    // no longer be read as a link
+    fun onClipboardRead(text: String?) {
+        val pastedText = text?.trim()
+        if (pastedText.isNullOrEmpty()) {
+            _event.trySend(CreateCodeEvent.ClipboardHasNoText)
+            return
+        }
+
+        val form = _uiState.value.form
+        onFormChanged(
+            form = parseContentUseCase(rawValue = pastedText)
+                .toPastedCreationForm(
+                    rawValue = pastedText,
+                    format = form.format,
+                )
+                .withDeviceZone(),
+        )
+        formBeforePaste = form
+        _event.trySend(CreateCodeEvent.ClipboardPasted)
+    }
+
+    // The user did not allow the paste: nothing changes, and it is told rather than taken for no text
+    fun onClipboardNotAllowed() {
+        _event.trySend(CreateCodeEvent.ClipboardNotAllowed)
+    }
+
+    fun onUndoPasteClicked() {
+        formBeforePaste?.let { form ->
+            onFormChanged(form = form)
         }
     }
 
@@ -269,6 +310,9 @@ class CreateCodeViewModel(
         data class OpenCreationDetail(val creationId: Long) : CreateCodeEvent
         data object CreationNotSaved : CreateCodeEvent
         data object LogoNotRead : CreateCodeEvent
+        data object ClipboardHasNoText : CreateCodeEvent
+        data object ClipboardNotAllowed : CreateCodeEvent
+        data object ClipboardPasted : CreateCodeEvent
         data object StyleReset : CreateCodeEvent
     }
 }

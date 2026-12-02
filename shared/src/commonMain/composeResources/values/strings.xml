@@ -62,6 +62,8 @@
     <string name="clear">Clear</string>
     <string name="clear_history">Clear the history</string>
     <string name="clear_history_question">Clear the history?</string>
+    <string name="clipboard_not_allowed">Scanny was not allowed to read the clipboard</string>
+    <string name="clipboard_pasted">Pasted from the clipboard</string>
     <string name="codabar" translatable="false">Codabar</string>
     <string name="code_128" translatable="false">Code 128</string>
     <string name="code_39" translatable="false">Code 39</string>
@@ -334,6 +336,7 @@
     <string name="no_code_in_image">No code found in this image</string>
     <string name="no_creation_yet">No creation yet</string>
     <string name="no_scan_yet">No scan yet</string>
+    <string name="no_text_in_clipboard">There is no text in the clipboard</string>
     <string name="not_set">Not set</string>
     <string name="note">Note</string>
     <string name="occurrences">Number of times</string>
@@ -351,6 +354,7 @@
     <string name="pass_codes_in_front_of_camera">Pass the codes in front of the camera</string>
     <string name="password">Password</string>
     <string name="password_identifier">Password identifier</string>
+    <string name="paste_from_clipboard">Paste from the clipboard</string>
     <string name="payment">Payment</string>
     <string name="pdf417" translatable="false">PDF417</string>
     <string name="period">Period</string>

@@ -44,6 +44,7 @@ import fr.skyle.scanny.resources.error_correction_too_high_for_content
 import fr.skyle.scanny.resources.fill_content_to_see_code
 import fr.skyle.scanny.resources.logo_needs_highest_correction
 import fr.skyle.scanny.resources.next
+import fr.skyle.scanny.resources.paste_from_clipboard
 import fr.skyle.scanny.resources.reset_customization
 import fr.skyle.scanny.resources.step_of
 import fr.skyle.scanny.resources.the_code
@@ -520,6 +521,44 @@ internal class CreateCodeScreenTest : ComposeTest() {
         onNodeWithContentDescription(getString(Res.string.reset_customization)).assertDoesNotExist()
     }
 
+    @Test
+    fun `the content can be pasted from the clipboard`() = runComposeUiTest {
+        // Given
+        var pasteCount = 0
+        setContent {
+            createCodeScreen(
+                form = CreationForm(),
+                preview = CodePreview.Incomplete,
+                step = CreationStep.CONTENT,
+                onPasteClicked = { pasteCount++ },
+            )
+        }
+
+        // When
+        onNodeWithContentDescription(getString(Res.string.paste_from_clipboard)).performClick()
+
+        // Then
+        assertEquals(
+            expected = 1,
+            actual = pasteCount,
+        )
+    }
+
+    @Test
+    fun `the customization has no paste`() = runComposeUiTest {
+        // When
+        setContent {
+            createCodeScreen(
+                form = CreationForm(text = "Hello"),
+                preview = CodePreview.Code(rawValue = "Hello", format = BarcodeFormat.QR_CODE),
+                step = CreationStep.STYLE,
+            )
+        }
+
+        // Then
+        onNodeWithContentDescription(getString(Res.string.paste_from_clipboard)).assertDoesNotExist()
+    }
+
     @Composable
     private fun createCodeScreen(
         form: CreationForm,
@@ -535,6 +574,7 @@ internal class CreateCodeScreenTest : ComposeTest() {
         logoBlocker: LogoBlocker? = null,
         canResetStyle: Boolean = false,
         onFormChanged: (CreationForm) -> Unit = {},
+        onPasteClicked: () -> Unit = {},
         onStyleChanged: (CodeStyle) -> Unit = {},
         onResetStyleClicked: () -> Unit = {},
         onNextClicked: () -> Unit = {},
@@ -554,6 +594,7 @@ internal class CreateCodeScreenTest : ComposeTest() {
                 snackbarState = rememberSCSnackbarState(),
                 onBackClicked = {},
                 onFormChanged = onFormChanged,
+                onPasteClicked = onPasteClicked,
                 onStyleChanged = onStyleChanged,
                 onResetStyleClicked = onResetStyleClicked,
                 onAddLogoClicked = {},

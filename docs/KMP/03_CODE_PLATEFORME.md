@@ -12,9 +12,9 @@ Chercher d'abord l'API commune :
   jamais par `java.util` ou `NSDate` ;
 - les fichiers passent par kotlinx-io ;
 - ouvrir une URL (`https:`, `mailto:`, `sms:`, `tel:`) passe par `LocalUriHandler`, faire vibrer par
-  `LocalHapticFeedback`, copier par `LocalClipboard` : ce sont des API de Compose, communes. Pour le
-  presse-papiers, la création du `ClipEntry` texte passe par une fonction `expect` si l'API commune
-  ne la fournit pas.
+  `LocalHapticFeedback`, copier et coller par `LocalClipboard` : ce sont des API de Compose, communes.
+  Pour le presse-papiers, la création du `ClipEntry` texte et la lecture de son texte passent par une
+  fonction `expect` si l'API commune ne les fournit pas.
 
 ### Trois façons d'écrire du natif
 
@@ -218,6 +218,12 @@ Tout vit dans `shared`, sous `platform/camera/` et `platform/gallery/` :
   ne sait pas construire l'entrée d'un texte. Depuis Android 13, le système montre lui-même ce qui a
   été copié : l'app ne le redit pas (`isCopyConfirmedBySystem`). Sous la feuille du résultat, où un
   message de l'écran serait caché, c'est le bouton qui affiche « Copié ».
+- Coller passe par `LocalClipboard` et `ClipEntry.pastedText()`, un `expect` : l'API commune ne sait
+  pas lire le texte d'une entrée. Le presse-papiers ne se lit que sur un appui de l'utilisateur,
+  jamais à l'ouverture d'un écran : iOS lui demande d'autoriser le collage d'un texte copié dans une
+  autre app, sauf s'il l'a permis pour de bon dans les réglages de l'app. Un collage refusé
+  (`PastedText.NotAllowed` : le presse-papiers dit tenir un texte, sa lecture n'en rend aucun) a son
+  propre message, distinct d'un presse-papiers sans texte.
 - Le réglage « Ouvrir le contenu après un scan » lance, dès le scan et sans la feuille, l'action du
   bouton principal du résultat (`toCodeAction`), par le même chemin dans la `Route` : un lien, un
   e-mail, un SMS, un contact, un réseau Wi-Fi que l'appareil sait rejoindre. Un texte, ou un réseau
@@ -387,6 +393,7 @@ livrée ; le tableau est mis à jour dans le même commit.
 | Vibration | `LocalHapticFeedback` (`Confirm`) | `LocalHapticFeedback` (`Confirm`) | Compose |
 | Bip après un scan | Livré, à écouter sur un appareil (l'émulateur tourne sans son) — `ToneGenerator` (`TONE_PROP_BEEP`, flux des notifications) | Livré, à écouter sur un iPhone — `AudioServicesPlaySystemSound` (son système 1057) | interface (`ScanBeeper`) |
 | Copier | ✅ (émulateur : confirmation du système, Android 13 et plus) — `LocalClipboard`, `ClipData` | ✅ (simulateur : texte dans le presse-papiers, message de l'app ; copie après un scan collée dans un champ de l'app) — `LocalClipboard`, `ClipEntry.withPlainText` | Compose + `expect` pour créer le `ClipEntry` |
+| Coller dans l'éditeur | Livré, à essayer sur un appareil — `LocalClipboard`, premier élément du `ClipData` | Simulateur iOS 27.2 : un texte copié dans Scanny collé et reconnu, l'annulation aussi ; un texte d'une autre app refusé sans que la demande d'autorisation ne s'affiche (journal : erreur de TCC), à essayer sur un iPhone — `LocalClipboard`, `ClipEntry.getPlainText` | Compose + `expect` pour lire le `ClipEntry` |
 | Partager un texte | ✅ (émulateur : feuille de partage) — `ACTION_SEND` | ✅ (simulateur : feuille de partage) — `UIActivityViewController` | interface |
 | Partager, enregistrer un QR code | ✅ (émulateur : feuille de partage, image dans `Pictures/Scanny`, relue) — `FileProvider` + `ACTION_SEND`, `MediaStore`, Android 10 et plus | ✅ (simulateur : feuille de partage, image ajoutée aux photos, relue) — `UIActivityViewController`, `PHPhotoLibrary` | interfaces (`ImageSharer`, `ImageSaver`) |
 | Ajouter un contact | ✅ (émulateur : Contacts de Google prérempli de chaque champ, types compris) — `ACTION_INSERT_OR_EDIT` | ✅ avant le contact complet (simulateur : contact enregistré) ; les nouveaux champs restent à revoir sur le simulateur, les tests d'interface étant suspendus — `CNContactViewController` | interface |

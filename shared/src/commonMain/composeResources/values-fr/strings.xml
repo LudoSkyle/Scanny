@@ -59,6 +59,8 @@
     <string name="clear">Effacer</string>
     <string name="clear_history">Effacer l'historique</string>
     <string name="clear_history_question">Effacer l'historique ?</string>
+    <string name="clipboard_not_allowed">Scanny n'a pas été autorisée à lire le presse-papiers</string>
+    <string name="clipboard_pasted">Collé depuis le presse-papiers</string>
     <string name="code_count">%1$d codes</string>
     <string name="code_family">Code</string>
     <string name="code_formats">Formats de codes</string>
@@ -315,6 +317,7 @@
     <string name="no_code_in_image">Aucun code trouvé dans cette image</string>
     <string name="no_creation_yet">Aucune création pour l'instant</string>
     <string name="no_scan_yet">Aucun scan pour l'instant</string>
+    <string name="no_text_in_clipboard">Le presse-papiers ne contient pas de texte</string>
     <string name="not_set">Non précisé</string>
     <string name="note">Note</string>
     <string name="occurrences">Nombre de fois</string>
@@ -331,6 +334,7 @@
     <string name="pass_codes_in_front_of_camera">Passez les codes devant la caméra</string>
     <string name="password">Mot de passe</string>
     <string name="password_identifier">Identifiant du mot de passe</string>
+    <string name="paste_from_clipboard">Coller depuis le presse-papiers</string>
     <string name="payment">Paiement</string>
     <string name="period">Période</string>
     <string name="period_in_seconds">Période en secondes</string>

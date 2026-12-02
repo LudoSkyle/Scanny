@@ -27,6 +27,19 @@ internal fun ScannedCode.toCreationForm(): CreationForm =
         format = format,
     )
 
+/**
+ * The form a text pasted fills, in the [format] of the code being created: a barcode of its value, any
+ * other code holding the content the text is read as.
+ */
+internal fun BarcodeContent.toPastedCreationForm(
+    rawValue: String,
+    format: BarcodeFormat,
+): CreationForm =
+    toCreationForm(
+        rawValue = rawValue,
+        format = format,
+    )
+
 /** The form a created code fills, to be changed and created as a new code: its style goes apart. */
 internal fun Creation.toCreationForm(): CreationForm =
     content.toCreationForm(

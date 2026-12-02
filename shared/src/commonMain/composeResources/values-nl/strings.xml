@@ -59,6 +59,8 @@
     <string name="clear">Wissen</string>
     <string name="clear_history">Geschiedenis wissen</string>
     <string name="clear_history_question">Geschiedenis wissen?</string>
+    <string name="clipboard_not_allowed">Scanny mocht het klembord niet lezen</string>
+    <string name="clipboard_pasted">Geplakt vanaf het klembord</string>
     <string name="code_count">%1$d codes</string>
     <string name="code_family">Code</string>
     <string name="code_formats">Codeformaten</string>
@@ -315,6 +317,7 @@
     <string name="no_code_in_image">Geen code gevonden in deze afbeelding</string>
     <string name="no_creation_yet">Nog geen creaties</string>
     <string name="no_scan_yet">Nog geen scans</string>
+    <string name="no_text_in_clipboard">Het klembord bevat geen tekst</string>
     <string name="not_set">Niet ingesteld</string>
     <string name="note">Notitie</string>
     <string name="occurrences">Aantal keer</string>
@@ -331,6 +334,7 @@
     <string name="pass_codes_in_front_of_camera">Houd de codes voor de camera</string>
     <string name="password">Wachtwoord</string>
     <string name="password_identifier">Wachtwoord-ID</string>
+    <string name="paste_from_clipboard">Plakken vanaf het klembord</string>
     <string name="payment">Betaling</string>
     <string name="period">Periode</string>
     <string name="period_in_seconds">Periode in seconden</string>
