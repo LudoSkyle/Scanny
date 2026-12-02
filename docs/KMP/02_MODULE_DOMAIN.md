@@ -272,8 +272,12 @@ format, son style, sa date.
 - Les options avancées de la seconde étape, repliées sous le logo, donnent aux coins une couleur à
   eux, de la palette des points ou libre (la couleur des points n'y est offerte qu'une fois, comme la
   leur), aux points un dégradé vers une seconde couleur, et, une fois un logo posé, sa forme et sa
-  marge. qrose ne donne de forme qu'à l'espace dégagé autour du logo : le logo est découpé à sa
-  forme par `ShapedLogoPainter`. Sans marge, il est posé sur les points.
+  marge. Le logo et l'espace dégagé autour de lui sont dessinés par `ShapedLogoPainter`, qui les
+  découpe à sa forme : qrose ne découperait que l'espace, et le ferait carré, du côté le plus long du
+  logo, placé comme s'il avait sa hauteur, si bien qu'un logo plus large que haut voyait son blanc
+  descendre sous lui. Le logo garde les proportions de son image, quatre fois plus long que haut au
+  plus, et la surface d'un logo carré ; sa marge est la même de chaque côté, une fraction du côté
+  d'un carré de sa surface. Sans marge, il est posé sur les points.
 - La barre du haut de la personnalisation la réinitialise : retour au style par défaut, la correction
   choisie avec le contenu gardée. Un logo s'y perdrait : un message propose d'annuler, tant que la
   personnalisation n'a pas changé depuis.

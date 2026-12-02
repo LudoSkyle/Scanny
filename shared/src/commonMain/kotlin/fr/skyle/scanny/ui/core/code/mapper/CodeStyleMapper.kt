@@ -21,7 +21,6 @@ import io.github.alexzhirkevich.qrose.options.QrErrorCorrectionLevel
 import io.github.alexzhirkevich.qrose.options.QrFrameShape
 import io.github.alexzhirkevich.qrose.options.QrLogo
 import io.github.alexzhirkevich.qrose.options.QrLogoPadding
-import io.github.alexzhirkevich.qrose.options.QrLogoShape
 import io.github.alexzhirkevich.qrose.options.QrOptions
 import io.github.alexzhirkevich.qrose.options.QrPixelShape
 import io.github.alexzhirkevich.qrose.options.QrShapes
@@ -31,6 +30,7 @@ import io.github.alexzhirkevich.qrose.options.roundCorners
 import io.github.alexzhirkevich.qrose.options.solid
 import io.github.alexzhirkevich.qrose.options.square
 import org.jetbrains.compose.resources.decodeToImageBitmap
+import kotlin.math.sqrt
 
 // Of the side of a corner: rounded, still far from a circle
 private const val CORNER_RADIUS = 0.25f
@@ -38,8 +38,8 @@ private const val CORNER_RADIUS = 0.25f
 // Half the diagonal of a square of side 1: a radial gradient reaches its second color in the corners
 private const val HALF_DIAGONAL = 0.7071f
 
-// Of the side of the code: the logo and the blank around it hide less than the highest correction
-// makes up for
+// Of the side of the code, the side of a square of the area of a logo, whatever its proportions: the
+// logo and the blank around it hide less than the highest correction makes up for
 private const val LOGO_SIZE = 0.2f
 private const val LOGO_NORMAL_MARGIN = 0.1f
 private const val LOGO_LARGE_MARGIN = 0.25f
@@ -191,29 +191,25 @@ private fun CodeStyle.toQrLogo(): QrLogo {
         Logger.w(throwable = exception) { "Failed to read the logo of a code" }
         return QrLogo()
     }
-    return QrLogo(
-        painter = ShapedLogoPainter(
-            image = image,
-            shape = logoShape,
-            cornerRadius = CORNER_RADIUS,
-        ),
-        size = LOGO_SIZE,
-        // The dots under the logo and around it cleared, in its shape
-        padding = when (logoMargin) {
-            CodeLogoMargin.NONE -> QrLogoPadding.Empty
-            CodeLogoMargin.NORMAL -> QrLogoPadding.Accurate(size = LOGO_NORMAL_MARGIN)
-            CodeLogoMargin.LARGE -> QrLogoPadding.Accurate(size = LOGO_LARGE_MARGIN)
+    val painter = ShapedLogoPainter(
+        image = image,
+        shape = logoShape,
+        cornerRadius = CORNER_RADIUS,
+        // The dots under the logo and around it cleared by the logo itself, in its shape
+        margin = when (logoMargin) {
+            CodeLogoMargin.NONE -> 0f
+            CodeLogoMargin.NORMAL -> LOGO_NORMAL_MARGIN
+            CodeLogoMargin.LARGE -> LOGO_LARGE_MARGIN
         },
-        shape = logoShape.toLogoShape(),
+    )
+    return QrLogo(
+        painter = painter,
+        // qrose gives its shorter side this fraction of the code: the area of a square logo kept
+        size = LOGO_SIZE / sqrt(painter.proportion),
+        // The blank drawn by the logo: qrose would center a square under it, not the logo itself
+        padding = QrLogoPadding.Empty,
     )
 }
-
-private fun CodeShape.toLogoShape(): QrLogoShape =
-    when (this) {
-        CodeShape.SQUARE -> QrLogoShape.Default
-        CodeShape.ROUNDED -> QrLogoShape.roundCorners(radius = CORNER_RADIUS)
-        CodeShape.CIRCLE -> QrLogoShape.circle()
-    }
 
 private fun QrErrorCorrection.toQrErrorCorrectionLevel(): QrErrorCorrectionLevel =
     when (this) {
