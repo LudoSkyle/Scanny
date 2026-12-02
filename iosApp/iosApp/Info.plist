@@ -39,9 +39,9 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
-	<!-- Shown by iOS when the app asks for the camera, translated in en.lproj and fr.lproj -->
+	<!-- Shown by iOS when the app asks for the camera, translated in every <language>.lproj/InfoPlist.strings -->
 	<key>NSCameraUsageDescription</key>
-	<string>Scanny uses the camera to scan codes.</string>
+	<string>Scanny uses the camera to read the QR codes and barcodes you point it at, for example to open the website of a QR code on a poster or to read the number of a product's barcode. The images are analyzed on your device and are never recorded or sent.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Scanny keeps in your photos the images of the codes you save.</string>
 	<key>LSRequiresIPhoneOS</key>
