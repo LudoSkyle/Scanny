@@ -105,7 +105,9 @@ iOS :
   un fichier entier.
 - Toute API qui demande une autorisation déclare sa clé d'usage dans l'`Info.plist` de `iosApp`
   (`NSCameraUsageDescription` pour la caméra, `NSPhotoLibraryAddUsageDescription` pour enregistrer un
-  QR code dans Photos…), traduite en anglais et en français.
+  QR code dans Photos…), traduite dans chaque langue de l'app. Son texte dit à quoi sert l'accès et
+  en donne un exemple concret, comme l'exige l'App Review (règle 5.1.1) : « pour accéder aux codes »
+  ne suffit pas.
 
 ### Caméra et détection
 
@@ -176,7 +178,10 @@ Tout vit dans `shared`, sous `platform/camera/` et `platform/gallery/` :
   ouverture quand elle est `UNKNOWN`, et le statut est relu à chaque retour au premier plan.
 - Android : la permission `CAMERA` est déclarée dans le manifeste de `shared/src/androidMain`, fusionné
   dans celui de l'app. Sans elle, Android refuse la demande sans rien afficher.
-- iOS : `NSCameraUsageDescription` est dans l'`Info.plist`, traduite dans `en.lproj` et `fr.lproj`.
+- iOS : `NSCameraUsageDescription` est dans l'`Info.plist`, traduite dans chaque `<langue>.lproj`.
+  Elle donne un exemple de lecture (le site d'un QR code sur une affiche, le numéro d'un code-barres)
+  et dit que les images sont analysées sur l'appareil, sans être enregistrées ni envoyées : la caméra
+  ne passe que par `AVCaptureMetadataOutput`, aucune image n'en est gardée.
 - Le scan d'une image ne demande aucune permission : il reste proposé quand la caméra est refusée ou
   absente.
 - **Sur le simulateur iOS, la détection ne se vérifie pas** : il n'a pas de caméra, et Vision n'y

@@ -49,7 +49,9 @@ natif iOS des écrans (dans `shared/src/iosMain`, voir
   puis `startCrashReporting()`, que s'il y est. La phase « Upload the symbols to Crashlytics » envoie
   le dSYM d'un build release.
 - Toute API qui demande une autorisation déclare sa clé d'usage dans `iosApp/Info.plist`, traduite
-  dans chaque langue de l'app (`<langue>.lproj/InfoPlist.strings`).
+  dans chaque langue de l'app (`<langue>.lproj/InfoPlist.strings`). Son texte dit à quoi sert l'accès
+  **et en donne un exemple concret** : l'App Review refuse un texte vague comme « pour scanner les
+  codes » (règle 5.1.1(ii)).
   `CADisableMinimumFrameDurationOnPhone` reste à `true` : Compose Multiplatform s'arrête sans elle.
 
 ## Commandes

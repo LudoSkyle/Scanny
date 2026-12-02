@@ -1,2 +1,2 @@
-"NSCameraUsageDescription" = "Scanny gebruikt de camera om codes te scannen.";
+"NSCameraUsageDescription" = "Scanny gebruikt de camera om de QR-codes en barcodes te lezen waarop je hem richt, bijvoorbeeld om de website van een QR-code op een poster te openen of het nummer van de barcode van een product te lezen. De beelden worden op je apparaat geanalyseerd en nooit opgeslagen of verzonden.";
 "NSPhotoLibraryAddUsageDescription" = "Scanny bewaart de afbeeldingen van de codes die je opslaat in je foto's.";
