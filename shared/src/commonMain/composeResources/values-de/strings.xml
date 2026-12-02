@@ -59,6 +59,8 @@
     <string name="clear">Löschen</string>
     <string name="clear_history">Verlauf löschen</string>
     <string name="clear_history_question">Verlauf löschen?</string>
+    <string name="clipboard_not_allowed">Scanny durfte die Zwischenablage nicht lesen</string>
+    <string name="clipboard_pasted">Aus der Zwischenablage eingefügt</string>
     <string name="code_count">%1$d Codes</string>
     <string name="code_family">Code</string>
     <string name="code_formats">Codeformate</string>
@@ -315,6 +317,7 @@
     <string name="no_code_in_image">Kein Code in diesem Bild gefunden</string>
     <string name="no_creation_yet">Noch keine Codes erstellt</string>
     <string name="no_scan_yet">Noch keine Scans</string>
+    <string name="no_text_in_clipboard">Die Zwischenablage enthält keinen Text</string>
     <string name="not_set">Nicht festgelegt</string>
     <string name="note">Notiz</string>
     <string name="occurrences">Anzahl der Wiederholungen</string>
@@ -331,6 +334,7 @@
     <string name="pass_codes_in_front_of_camera">Halten Sie die Codes vor die Kamera</string>
     <string name="password">Passwort</string>
     <string name="password_identifier">Passwort-ID</string>
+    <string name="paste_from_clipboard">Aus der Zwischenablage einfügen</string>
     <string name="payment">Zahlung</string>
     <string name="period">Intervall</string>
     <string name="period_in_seconds">Intervall in Sekunden</string>

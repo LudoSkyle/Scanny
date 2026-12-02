@@ -5,6 +5,8 @@ import fr.skyle.scanny.domain.usecase.creation.DeleteAllCreationsUseCase
 import fr.skyle.scanny.domain.usecase.creation.DeleteAllCreationsUseCaseImpl
 import fr.skyle.scanny.domain.usecase.creation.DeleteCreationUseCase
 import fr.skyle.scanny.domain.usecase.creation.DeleteCreationUseCaseImpl
+import fr.skyle.scanny.domain.usecase.creation.ParseContentUseCase
+import fr.skyle.scanny.domain.usecase.creation.ParseContentUseCaseImpl
 import fr.skyle.scanny.domain.usecase.creation.RecordCreationUseCase
 import fr.skyle.scanny.domain.usecase.creation.RecordCreationUseCaseImpl
 import fr.skyle.scanny.domain.usecase.creation.SetCreationFavoriteUseCase
@@ -65,6 +67,7 @@ val domainModule = module {
     factoryOf(::DeleteCreationUseCaseImpl) bind DeleteCreationUseCase::class
     factoryOf(::DeleteAllCreationsUseCaseImpl) bind DeleteAllCreationsUseCase::class
     factoryOf(::SetCreationFavoriteUseCaseImpl) bind SetCreationFavoriteUseCase::class
+    factoryOf(::ParseContentUseCaseImpl) bind ParseContentUseCase::class
     factoryOf(::WatchScanSettingsUseCaseImpl) bind WatchScanSettingsUseCase::class
     factoryOf(::SetScanSettingUseCaseImpl) bind SetScanSettingUseCase::class
     factoryOf(::WatchHistorySettingsUseCaseImpl) bind WatchHistorySettingsUseCase::class

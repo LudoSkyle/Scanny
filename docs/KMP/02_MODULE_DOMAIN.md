@@ -223,6 +223,10 @@ format, son style, sa date.
   (`toRawValue`, l'encodeur, l'exact inverse du parseur), l'enregistre, hors de l'historique quand
   l'utilisateur n'en garde pas des créations, et rend la création relue.
 - `toRawValue` est publique : l'éditeur en tire l'aperçu du code avant tout enregistrement.
+- `ParseContentUseCase` lit un texte comme le texte d'un code scanné, par le parseur : l'éditeur
+  l'utilise pour un texte collé depuis le presse-papiers, sans les espaces ni les retours à la ligne
+  qui l'entourent. Un texte que le parseur ne reconnaît pas est un `Text`. Le texte collé prend le format du code en cours : la valeur d'un code-barres, le contenu
+  lu de tout autre code.
 - Pour un code-barres, le contenu est un `Text` de ses chiffres ou de ses caractères. Un Data
   Matrix, un code Aztec et un PDF417 tiennent les mêmes contenus qu'un QR code.
 - L'éditeur offre **chaque champ de la spec du format** d'un contenu, pas un sous-ensemble : pour une

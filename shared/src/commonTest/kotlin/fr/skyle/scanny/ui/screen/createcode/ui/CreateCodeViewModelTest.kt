@@ -7,6 +7,7 @@ import fr.skyle.scanny.domain.model.CodeShape
 import fr.skyle.scanny.domain.model.CodeStyle
 import fr.skyle.scanny.domain.model.Creation
 import fr.skyle.scanny.domain.model.ScannedCode
+import fr.skyle.scanny.fake.FakeParseContentUseCase
 import fr.skyle.scanny.fake.FakeRecordCreationUseCase
 import fr.skyle.scanny.fake.FakeWatchCreationUseCase
 import fr.skyle.scanny.fake.FakeWatchScannedCodeUseCase
@@ -831,17 +832,165 @@ class CreateCodeViewModelTest {
         )
     }
 
+    @Test
+    fun `a text pasted fills the content it is read as`() = runTest(testDispatcher) {
+        // Given
+        val parseContentUseCase = FakeParseContentUseCase(
+            contents = mapOf("https://scanny.app" to BarcodeContent.Url(url = "https://scanny.app")),
+        )
+        val viewModel = createCodeViewModel(parseContentUseCase = parseContentUseCase)
+        val events = collectEvents(viewModel = viewModel)
+
+        // When
+        viewModel.onClipboardRead(text = "https://scanny.app")
+
+        // Then
+        assertEquals(
+            expected = CreationForm(
+                kind = CreationKind.LINK,
+                eventTimeZone = DEVICE_ZONE,
+                url = "https://scanny.app",
+            ) to listOf(CreateCodeViewModel.CreateCodeEvent.ClipboardPasted),
+            actual = viewModel.uiState.value.form to events,
+        )
+        assertEquals(
+            expected = CodePreview.Code(rawValue = "https://scanny.app", format = BarcodeFormat.QR_CODE),
+            actual = viewModel.uiState.value.preview,
+        )
+    }
+
+    @Test
+    fun `a text pasted is read without the spaces and the line breaks around it`() = runTest(testDispatcher) {
+        // Given
+        val parseContentUseCase = FakeParseContentUseCase()
+        val viewModel = createCodeViewModel(parseContentUseCase = parseContentUseCase)
+        val events = collectEvents(viewModel = viewModel)
+
+        // When
+        viewModel.onClipboardRead(text = "  https://scanny.app\n")
+        viewModel.onClipboardRead(text = " \n ")
+
+        // Then
+        assertEquals(
+            expected = listOf("https://scanny.app") to listOf(
+                CreateCodeViewModel.CreateCodeEvent.ClipboardPasted,
+                CreateCodeViewModel.CreateCodeEvent.ClipboardHasNoText,
+            ),
+            actual = parseContentUseCase.parsedValues to events,
+        )
+    }
+
+    @Test
+    fun `a text pasted in a barcode is its value`() = runTest(testDispatcher) {
+        // Given
+        val viewModel = createCodeViewModel()
+        viewModel.onFormChanged(
+            form = CreationForm(
+                family = CreationFamily.BARCODE,
+                barcodeFormat = BarcodeFormat.EAN_13,
+            ),
+        )
+
+        // When
+        viewModel.onClipboardRead(text = "4006381333931")
+
+        // Then
+        assertEquals(
+            expected = CreationForm(
+                family = CreationFamily.BARCODE,
+                eventTimeZone = DEVICE_ZONE,
+                barcodeFormat = BarcodeFormat.EAN_13,
+                barcodeValue = "4006381333931",
+            ),
+            actual = viewModel.uiState.value.form,
+        )
+    }
+
+    @Test
+    fun `a clipboard with no text is told and leaves the content as it was`() = runTest(testDispatcher) {
+        // Given
+        val viewModel = createCodeViewModel()
+        val events = collectEvents(viewModel = viewModel)
+        viewModel.onFormChanged(form = viewModel.uiState.value.form.copy(text = "Hello"))
+
+        // When
+        viewModel.onClipboardRead(text = null)
+        viewModel.onClipboardRead(text = "")
+
+        // Then
+        assertEquals(
+            expected = "Hello" to List(2) { CreateCodeViewModel.CreateCodeEvent.ClipboardHasNoText },
+            actual = viewModel.uiState.value.form.text to events,
+        )
+    }
+
+    @Test
+    fun `a paste not allowed is told and leaves the content as it was`() = runTest(testDispatcher) {
+        // Given
+        val viewModel = createCodeViewModel()
+        val events = collectEvents(viewModel = viewModel)
+        viewModel.onFormChanged(form = viewModel.uiState.value.form.copy(text = "Hello"))
+
+        // When
+        viewModel.onClipboardNotAllowed()
+
+        // Then
+        assertEquals(
+            expected = "Hello" to listOf(CreateCodeViewModel.CreateCodeEvent.ClipboardNotAllowed),
+            actual = viewModel.uiState.value.form.text to events,
+        )
+    }
+
+    @Test
+    fun `the content typed comes back when the paste is undone`() = runTest(testDispatcher) {
+        // Given
+        val viewModel = createCodeViewModel()
+        val typedForm = viewModel.uiState.value.form.copy(text = "Hello")
+        viewModel.onFormChanged(form = typedForm)
+        viewModel.onClipboardRead(text = "Pasted")
+
+        // When
+        viewModel.onUndoPasteClicked()
+
+        // Then
+        assertEquals(
+            expected = typedForm,
+            actual = viewModel.uiState.value.form,
+        )
+    }
+
+    @Test
+    fun `a content changed after a paste is not undone by it`() = runTest(testDispatcher) {
+        // Given
+        val viewModel = createCodeViewModel()
+        viewModel.onFormChanged(form = viewModel.uiState.value.form.copy(text = "Hello"))
+        viewModel.onClipboardRead(text = "Pasted")
+        val changedForm = viewModel.uiState.value.form.copy(text = "Pasted and changed")
+        viewModel.onFormChanged(form = changedForm)
+
+        // When
+        viewModel.onUndoPasteClicked()
+
+        // Then
+        assertEquals(
+            expected = changedForm,
+            actual = viewModel.uiState.value.form,
+        )
+    }
+
     private fun createCodeViewModel(
         recordCreationUseCase: FakeRecordCreationUseCase = FakeRecordCreationUseCase(),
         source: CreationSource = CreationSource.New,
         watchScannedCodeUseCase: FakeWatchScannedCodeUseCase = FakeWatchScannedCodeUseCase(scannedCode = null),
         watchCreationUseCase: FakeWatchCreationUseCase = FakeWatchCreationUseCase(creation = null),
+        parseContentUseCase: FakeParseContentUseCase = FakeParseContentUseCase(),
     ): CreateCodeViewModel =
         CreateCodeViewModel(
             source = source,
             watchScannedCodeUseCase = watchScannedCodeUseCase,
             watchCreationUseCase = watchCreationUseCase,
             recordCreationUseCase = recordCreationUseCase,
+            parseContentUseCase = parseContentUseCase,
             timeZone = TimeZone.of(DEVICE_ZONE),
         )
 

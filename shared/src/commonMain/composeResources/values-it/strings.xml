@@ -59,6 +59,8 @@
     <string name="clear">Cancella</string>
     <string name="clear_history">Cancella la cronologia</string>
     <string name="clear_history_question">Cancellare la cronologia?</string>
+    <string name="clipboard_not_allowed">Scanny non è stata autorizzata a leggere gli appunti</string>
+    <string name="clipboard_pasted">Incollato dagli appunti</string>
     <string name="code_count">%1$d codici</string>
     <string name="code_family">Codice</string>
     <string name="code_formats">Formati dei codici</string>
@@ -315,6 +317,7 @@
     <string name="no_code_in_image">Nessun codice trovato in questa immagine</string>
     <string name="no_creation_yet">Ancora nessuna creazione</string>
     <string name="no_scan_yet">Ancora nessuna scansione</string>
+    <string name="no_text_in_clipboard">Gli appunti non contengono testo</string>
     <string name="not_set">Non impostato</string>
     <string name="note">Nota</string>
     <string name="occurrences">Numero di volte</string>
@@ -331,6 +334,7 @@
     <string name="pass_codes_in_front_of_camera">Passa i codici davanti alla fotocamera</string>
     <string name="password">Password</string>
     <string name="password_identifier">Identificatore della password</string>
+    <string name="paste_from_clipboard">Incolla dagli appunti</string>
     <string name="payment">Pagamento</string>
     <string name="period">Periodo</string>
     <string name="period_in_seconds">Periodo in secondi</string>

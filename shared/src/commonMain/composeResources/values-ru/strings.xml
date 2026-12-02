@@ -59,6 +59,8 @@
     <string name="clear">Очистить</string>
     <string name="clear_history">Очистить историю</string>
     <string name="clear_history_question">Очистить историю?</string>
+    <string name="clipboard_not_allowed">Scanny не разрешено читать буфер обмена</string>
+    <string name="clipboard_pasted">Вставлено из буфера обмена</string>
     <string name="code_count">Кодов: %1$d</string>
     <string name="code_family">Код</string>
     <string name="code_formats">Форматы кодов</string>
@@ -331,6 +333,7 @@
     <string name="no_code_in_image">На этом изображении нет кодов</string>
     <string name="no_creation_yet">Созданных кодов пока нет</string>
     <string name="no_scan_yet">Сканов пока нет</string>
+    <string name="no_text_in_clipboard">В буфере обмена нет текста</string>
     <string name="not_set">Не указано</string>
     <string name="note">Заметка</string>
     <string name="occurrences">Количество повторов</string>
@@ -347,6 +350,7 @@
     <string name="pass_codes_in_front_of_camera">Наводите камеру на коды по очереди</string>
     <string name="password">Пароль</string>
     <string name="password_identifier">Идентификатор пароля</string>
+    <string name="paste_from_clipboard">Вставить из буфера обмена</string>
     <string name="payment">Платёж</string>
     <string name="period">Период</string>
     <string name="period_in_seconds">Период в секундах</string>

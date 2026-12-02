@@ -36,8 +36,10 @@ import fr.skyle.scanny.resources.content
 import fr.skyle.scanny.resources.create
 import fr.skyle.scanny.resources.create_code
 import fr.skyle.scanny.resources.customization
+import fr.skyle.scanny.resources.ic_content_paste
 import fr.skyle.scanny.resources.ic_refresh
 import fr.skyle.scanny.resources.next
+import fr.skyle.scanny.resources.paste_from_clipboard
 import fr.skyle.scanny.resources.reset_customization
 import fr.skyle.scanny.resources.step_of
 import fr.skyle.scanny.resources.the_code
@@ -77,6 +79,7 @@ fun CreateCodeScreen(
     snackbarState: SCSnackbarState,
     onBackClicked: () -> Unit,
     onFormChanged: (CreationForm) -> Unit,
+    onPasteClicked: () -> Unit,
     onStyleChanged: (CodeStyle) -> Unit,
     onResetStyleClicked: () -> Unit,
     onAddLogoClicked: () -> Unit,
@@ -106,6 +109,17 @@ fun CreateCodeScreen(
                 subtitle = if (isQrCode) stringResource(Res.string.step_of, step.ordinal + 1, STEP_COUNT) else null,
                 onBackClicked = onBackClicked,
                 actions = {
+                    // The content filled from the clipboard, the customization reset
+                    if (step == CreationStep.CONTENT) {
+                        SCIconButton(
+                            modifier = Modifier.wrapContentSize(),
+                            icon = painterResource(Res.drawable.ic_content_paste),
+                            contentDescription = stringResource(Res.string.paste_from_clipboard),
+                            onClick = onPasteClicked,
+                            style = SCIconButtonDefaults.Style.DARK,
+                            size = SCIconButtonDefaults.Size.MEDIUM,
+                        )
+                    }
                     if (step == CreationStep.STYLE) {
                         SCIconButton(
                             modifier = Modifier.wrapContentSize(),
@@ -222,6 +236,7 @@ private fun PreviewCreateCodeScreen() {
             snackbarState = rememberSCSnackbarState(),
             onBackClicked = {},
             onFormChanged = {},
+            onPasteClicked = {},
             onStyleChanged = {},
             onResetStyleClicked = {},
             onAddLogoClicked = {},

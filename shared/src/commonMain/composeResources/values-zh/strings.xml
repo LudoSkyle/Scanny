@@ -59,6 +59,8 @@
     <string name="clear">清除</string>
     <string name="clear_history">清除历史记录</string>
     <string name="clear_history_question">清除历史记录？</string>
+    <string name="clipboard_not_allowed">Scanny 未获准读取剪贴板</string>
+    <string name="clipboard_pasted">已从剪贴板粘贴</string>
     <string name="code_count">%1$d 个码</string>
     <string name="code_family">码类型</string>
     <string name="code_formats">码格式</string>
@@ -307,6 +309,7 @@
     <string name="no_code_in_image">此图片中未找到码</string>
     <string name="no_creation_yet">暂无创建记录</string>
     <string name="no_scan_yet">暂无扫描记录</string>
+    <string name="no_text_in_clipboard">剪贴板中没有文本</string>
     <string name="not_set">未设置</string>
     <string name="note">备注</string>
     <string name="occurrences">次数</string>
@@ -323,6 +326,7 @@
     <string name="pass_codes_in_front_of_camera">将码依次放到相机前</string>
     <string name="password">密码</string>
     <string name="password_identifier">密码标识符</string>
+    <string name="paste_from_clipboard">从剪贴板粘贴</string>
     <string name="payment">支付</string>
     <string name="period">周期</string>
     <string name="period_in_seconds">周期（秒）</string>

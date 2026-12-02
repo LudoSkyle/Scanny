@@ -59,6 +59,8 @@
     <string name="clear">지우기</string>
     <string name="clear_history">기록 지우기</string>
     <string name="clear_history_question">기록을 지울까요?</string>
+    <string name="clipboard_not_allowed">Scanny가 클립보드를 읽도록 허용되지 않았습니다</string>
+    <string name="clipboard_pasted">클립보드에서 붙여넣었습니다</string>
     <string name="code_count">코드 %1$d개</string>
     <string name="code_family">코드</string>
     <string name="code_formats">코드 형식</string>
@@ -307,6 +309,7 @@
     <string name="no_code_in_image">이 이미지에서 코드를 찾지 못했습니다</string>
     <string name="no_creation_yet">아직 만든 코드가 없습니다</string>
     <string name="no_scan_yet">아직 스캔한 코드가 없습니다</string>
+    <string name="no_text_in_clipboard">클립보드에 텍스트가 없습니다</string>
     <string name="not_set">설정 안 됨</string>
     <string name="note">메모</string>
     <string name="occurrences">반복 횟수</string>
@@ -323,6 +326,7 @@
     <string name="pass_codes_in_front_of_camera">카메라 앞에 코드를 차례로 비추세요</string>
     <string name="password">비밀번호</string>
     <string name="password_identifier">비밀번호 식별자</string>
+    <string name="paste_from_clipboard">클립보드에서 붙여넣기</string>
     <string name="payment">결제</string>
     <string name="period">주기</string>
     <string name="period_in_seconds">주기(초)</string>
