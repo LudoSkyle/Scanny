@@ -16,10 +16,12 @@ import androidx.compose.ui.unit.dp
 import fr.skyle.scanny.designsystem.theme.SCTheme
 import fr.skyle.scanny.domain.model.BarcodeFormat
 import fr.skyle.scanny.domain.model.CodeGradient
+import fr.skyle.scanny.domain.model.CodeLogoMargin
 import fr.skyle.scanny.domain.model.CodeShape
 import fr.skyle.scanny.domain.model.CodeStyle
 import fr.skyle.scanny.ui.test.ComposeTest
 import fr.skyle.scanny.ui.test.RED_PNG
+import fr.skyle.scanny.ui.test.WIDE_RED_PNG
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertTrue
@@ -170,6 +172,45 @@ internal class CodeImageTest : ComposeTest() {
         val (center, corner) = logoPositions()
         assertTrue(pixels[center, center].isCloseTo(Color(RED)), "The center of the logo is ${pixels[center, center]}")
         assertTrue(!pixels[corner, corner].isCloseTo(Color(RED)), "The corner of the logo is ${pixels[corner, corner]}")
+    }
+
+    @Test
+    fun `the blank around a logo wider than high is centered on it`() = runComposeUiTest {
+        // When
+        setContent {
+            SCTheme {
+                Box(modifier = Modifier.testTag(TAG)) {
+                    CodeImage(
+                        modifier = Modifier.width(240.dp),
+                        rawValue = "https://scanny.app",
+                        format = BarcodeFormat.QR_CODE,
+                        contentDescription = "QR code",
+                        style = CodeStyle(
+                            lightColor = CREAM,
+                            logo = WIDE_RED_PNG,
+                            logoMargin = CodeLogoMargin.LARGE,
+                        ),
+                    )
+                }
+            }
+        }
+
+        // Then
+        // The logo of the area of a square of a fifth of the code of 208 dp, twice as wide as high: 0.141
+        // of the code high, its blank 0.025 of the code more on each side. Between them, as much of the
+        // blank above the logo as below it
+        val pixels = onNodeWithTag(TAG).captureToImage().toPixelMap()
+        val center = with(density) { 120.dp.toPx().toInt() }
+        val inBlank = with(density) { (208.dp.toPx() * 0.083f).toInt() }
+        assertTrue(pixels[center, center].isCloseTo(Color(RED)), "The center of the logo is ${pixels[center, center]}")
+        assertTrue(
+            pixels[center, center - inBlank].isCloseTo(Color(CREAM)),
+            "Above the logo is ${pixels[center, center - inBlank]}",
+        )
+        assertTrue(
+            pixels[center, center + inBlank].isCloseTo(Color(CREAM)),
+            "Below the logo is ${pixels[center, center + inBlank]}",
+        )
     }
 
     @Composable

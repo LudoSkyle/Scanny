@@ -243,8 +243,7 @@ Tout vit dans `shared`, sous `platform/camera/` et `platform/gallery/` :
   (l'arc d'un rond, d'un coin arrondi), que SVG n'a pas, y devient une courbe de Bézier cubique. Un
   peintre de qrose dessine dans une image qu'il garde : son dessin lui-même, `onCache()`, public, est
   appelé sur le canevas. Le dégradé d'un pinceau ne se relit pas : le SVG reprend celui du style
-  (`svgGradient`, à côté de `dotBrush`) ; le blanc que qrose efface autour d'un logo devient un
-  masque ; le logo y est embarqué en PNG. Rendu par `rsvg-convert`, le SVG est identique au PNG au
+  (`svgGradient`, à côté de `dotBrush`) ; le blanc effacé autour d'un logo devient un masque ; le logo y est embarqué en PNG. Rendu par `rsvg-convert`, le SVG est identique au PNG au
   pixel près, au lissage des bords près. Le parcours d'un `Path` passe par une bibliothèque native
   sur Android, absente de Robolectric : les tests du SVG tournent sur le simulateur iOS.
 - Le logo d'un QR code est une image de la galerie, réduite dès qu'elle est choisie : redressée, en
@@ -254,9 +253,10 @@ Tout vit dans `shared`, sous `platform/camera/` et `platform/gallery/` :
   `BitmapFactory` la lit à une fraction de sa taille, sans lire son EXIF. iOS la redessine par
   `UIGraphicsImageRenderer`, qui la redresse ; le sélecteur de photos (`ImagePickerDelegate`,
   `presentImagePicker`) sert aussi au scan d'une image. Une image illisible est dite par un message.
-- qrose dessine le logo au centre et efface les points sous lui et autour, pour que le fond y
-  paraisse. Un code avec logo est encodé à la correction la plus forte, fixée par Scanny : qrose
-  garderait la plus faible pour un logo posé sans marge. Sans logo, il l'est à la correction
+- Le logo, au centre, efface les points sous lui et autour, pour que le fond y paraisse
+  (`ShapedLogoPainter`, voir [02_MODULE_DOMAIN.md](./02_MODULE_DOMAIN.md)) ; qrose n'efface rien.
+  Un code avec logo est encodé à la correction la plus forte, fixée par Scanny : qrose garderait la
+  plus faible pour un logo posé sans marge. Sans logo, il l'est à la correction
   choisie. Le texte est jugé à cette même correction avant d'être dessiné (`qrErrorCorrection`).
 - La partager passe par `ImageSharer`. Android écrit le PNG dans le cache (`shared_images/`), que le
   `FileProvider` de l'app (`${applicationId}.files`, déclaré dans le manifeste de `shared`) prête à

@@ -142,6 +142,45 @@ class CodeImageReadabilityTest {
     }
 
     @Test
+    fun `a qr code is read back with a logo of any proportions in every shape and every margin`() = runTest {
+        // Given
+        // As long as a logo can be, longer than that, and as high
+        val logos = listOf(
+            LOGO_MAX_SIDE to LOGO_MAX_SIDE / 4,
+            LOGO_MAX_SIDE to LOGO_MAX_SIDE / 8,
+            LOGO_MAX_SIDE / 4 to LOGO_MAX_SIDE,
+        )
+        val styles = logos.flatMap { (width, height) ->
+            val logo = logoPng(width = width, height = height)
+            CodeShape.entries.flatMap { logoShape ->
+                CodeLogoMargin.entries.map { logoMargin ->
+                    Triple(
+                        width to height,
+                        CodeStyle(
+                            darkColor = CodeDotColor.RED.argb,
+                            lightColor = CodeBackgroundColor.LAVENDER.argb,
+                            dotShape = CodeShape.CIRCLE,
+                            logo = logo,
+                            logoShape = logoShape,
+                            logoMargin = logoMargin,
+                        ),
+                        logoShape to logoMargin,
+                    )
+                }
+            }
+        }
+
+        // When
+        val unreadStyles = styles.filterNot { (_, style, _) -> renderQrCode(style = style).readQrCode() == TEXT }
+
+        // Then
+        assertEquals(
+            expected = emptyList(),
+            actual = unreadStyles.map { (size, _, shapeAndMargin) -> size to shapeAndMargin },
+        )
+    }
+
+    @Test
     fun `a qr code is read back with its logo in every shape and every margin`() = runTest {
         // Given
         // In the dots that cover the code the least, the colors that stand out the least
@@ -358,15 +397,18 @@ class CodeImageReadabilityTest {
         )
 
     // A square of the size of a logo, half black, half red
-    private fun logoPng(): ByteArray {
-        val bitmap = Bitmap.createBitmap(LOGO_MAX_SIDE, LOGO_MAX_SIDE, Bitmap.Config.ARGB_8888)
+    private fun logoPng(
+        width: Int = LOGO_MAX_SIDE,
+        height: Int = LOGO_MAX_SIDE,
+    ): ByteArray {
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         Canvas(bitmap).apply {
             drawColor(android.graphics.Color.BLACK)
             drawRect(
                 0f,
-                LOGO_MAX_SIDE / 2f,
-                LOGO_MAX_SIDE.toFloat(),
-                LOGO_MAX_SIDE.toFloat(),
+                height / 2f,
+                width.toFloat(),
+                height.toFloat(),
                 Paint().apply { color = android.graphics.Color.RED },
             )
         }
