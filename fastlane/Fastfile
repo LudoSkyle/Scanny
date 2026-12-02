@@ -140,6 +140,9 @@ end
 platform :ios do
   METADATA_IOS = File.join(ROOT, "fastlane/metadata/ios")
   SCREENSHOTS_IOS = File.join(ROOT, "fastlane/screenshots/ios")
+  # The demo codes App Review scans. Sent at each upload of the listing: without it, deliver removes
+  # the attachment of the review information
+  REVIEW_ATTACHMENT_IOS = File.join(ROOT, "fastlane/review/demo-codes.png")
 
   # The key of App Store Connect: no two-factor authentication, on the CI as on a Mac
   def app_store_connect_key
@@ -219,6 +222,7 @@ platform :ios do
       app_version: app_version_name,
       metadata_path: METADATA_IOS,
       screenshots_path: SCREENSHOTS_IOS,
+      app_review_attachment_file: REVIEW_ATTACHMENT_IOS,
       submit_for_review: options.fetch(:submit, false),
       automatic_release: false,
       force: true,
@@ -235,6 +239,7 @@ platform :ios do
       app_version: app_version_name,
       metadata_path: METADATA_IOS,
       screenshots_path: SCREENSHOTS_IOS,
+      app_review_attachment_file: REVIEW_ATTACHMENT_IOS,
       skip_binary_upload: true,
       force: true,
       precheck_include_in_app_purchases: false,
@@ -251,6 +256,7 @@ platform :ios do
       build_number: app_version_code.to_s,
       metadata_path: METADATA_IOS,
       screenshots_path: SCREENSHOTS_IOS,
+      app_review_attachment_file: REVIEW_ATTACHMENT_IOS,
       skip_binary_upload: true,
       submit_for_review: true,
       automatic_release: options.fetch(:automatic_release, true),
