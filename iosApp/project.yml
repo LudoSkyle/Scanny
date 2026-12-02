@@ -5,8 +5,8 @@ options:
   createIntermediateGroups: true
 settings:
   base:
-    MARKETING_VERSION: "2.0"
-    CURRENT_PROJECT_VERSION: "20000"
+    MARKETING_VERSION: "2.0.1"
+    CURRENT_PROJECT_VERSION: "20001"
 packages:
   # Crashlytics alone: no Analytics, which could read the advertising identifier
   Firebase:
