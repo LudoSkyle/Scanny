@@ -1,0 +1,4 @@
+Scanny 2.0.1 : la version 2.0, avec un seul changement demandé par l'App Review.
+
+iPHONE
+• Quand Scanny demande la caméra, il dit ce qu'elle lit, avec un exemple (le site d'un QR code sur une affiche, le numéro du code-barres d'un produit), et que les images restent sur l'appareil, sans être enregistrées ni envoyées. Dans les 12 langues.
