@@ -79,7 +79,6 @@ Chaque lot est livré par une pull request vers `develop` (voir la section Git d
 - Version 2.1.0 (décidée le 2026-12-02) :
   - [x] Créer un code depuis le presse-papiers : le texte copié prend le type que le parseur lui
         reconnaît, sinon il devient un texte *(bouton « Coller » de l'éditeur, le collage annulable)*
-  - [ ] Choisir un SVG comme logo, si le rendu le permet sur les deux plateformes
   - [x] Un logo qui n'est pas carré, centré dans sa marge blanche et sans être déformé
 - Version future, nouveaux types de contenu, lus puis créés (décidé le 2026-11-23, pour plus tard) :
   - paiements : virement SEPA (EPC QR, `BCD…`, le plus utile en France), QR-facture suisse (`SPC…`),
@@ -90,7 +89,9 @@ Chaque lot est livré par une pull request vers `develop` (voir la section Git d
   - appareils : Wi-Fi Easy Connect (`DPP:`), appairage Matter (`MT:`) et HomeKit (`X-HM://`), passkeys
     (`FIDO:/`) ;
   - agenda et contacts : tâche (`VTODO`), ancienne carte de visite (`BIZCARD:`).
-- Pistes, non engagées : avis et mise à jour depuis l'app.
+- Pistes, non engagées : avis et mise à jour depuis l'app ; un logo en SVG, retiré de la 2.1.0 le
+  2026-12-03 (Compose ne lit le SVG que sur iOS, Android demanderait une bibliothèque, et le
+  sélecteur de photos des deux systèmes ne montre pas les SVG).
 
 ## Lots techniques
 
