@@ -179,8 +179,16 @@
     <string name="favorites">Favoriler</string>
     <string name="fax">Faks</string>
     <string name="feedback">Geri bildirim</string>
+    <string name="feedback_about_app_design">Uygulamanın görünümü</string>
+    <string name="feedback_about_bug">Bir hata veya çökme</string>
+    <string name="feedback_about_code_style">Kodun stili (renkler, şekiller, logo)</string>
+    <string name="feedback_about_creation">Kod oluşturma</string>
+    <string name="feedback_about_history">Geçmiş</string>
+    <string name="feedback_about_idea">Bir fikir veya öneri</string>
     <string name="feedback_about_other">Başka bir konu</string>
     <string name="feedback_about_scan">Tarama</string>
+    <string name="feedback_about_sharing">Kodu paylaşma ve kaydetme</string>
+    <string name="feedback_about_translation">Çeviri</string>
     <string name="feedback_about_type_detection">Kod türünün algılanması</string>
     <string name="fill_content_to_see_code">Kodu görmek için içeriği doldurun.</string>
     <string name="finish">Bitir</string>

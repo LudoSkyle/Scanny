@@ -173,8 +173,16 @@
     <string name="favorites">즐겨찾기</string>
     <string name="fax">팩스</string>
     <string name="feedback">의견</string>
+    <string name="feedback_about_app_design">앱의 디자인</string>
+    <string name="feedback_about_bug">버그 또는 강제 종료</string>
+    <string name="feedback_about_code_style">코드 스타일(색상, 모양, 로고)</string>
+    <string name="feedback_about_creation">코드 만들기</string>
+    <string name="feedback_about_history">기록</string>
+    <string name="feedback_about_idea">아이디어 또는 제안</string>
     <string name="feedback_about_other">기타</string>
     <string name="feedback_about_scan">스캔</string>
+    <string name="feedback_about_sharing">코드 공유 및 저장</string>
+    <string name="feedback_about_translation">번역</string>
     <string name="feedback_about_type_detection">코드 유형 인식</string>
     <string name="fill_content_to_see_code">내용을 입력하면 코드가 표시됩니다.</string>
     <string name="finish">완료</string>

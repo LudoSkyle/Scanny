@@ -173,8 +173,16 @@
     <string name="favorites">お気に入り</string>
     <string name="fax">FAX</string>
     <string name="feedback">フィードバック</string>
+    <string name="feedback_about_app_design">アプリの見た目</string>
+    <string name="feedback_about_bug">不具合やクラッシュ</string>
+    <string name="feedback_about_code_style">コードのスタイル（色、形、ロゴ）</string>
+    <string name="feedback_about_creation">コードの作成</string>
+    <string name="feedback_about_history">履歴</string>
+    <string name="feedback_about_idea">アイデアや提案</string>
     <string name="feedback_about_other">その他</string>
     <string name="feedback_about_scan">スキャン</string>
+    <string name="feedback_about_sharing">コードの共有と保存</string>
+    <string name="feedback_about_translation">翻訳</string>
     <string name="feedback_about_type_detection">コードの種類の判定</string>
     <string name="fill_content_to_see_code">内容を入力するとコードが表示されます。</string>
     <string name="finish">完了</string>
