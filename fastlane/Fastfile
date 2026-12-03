@@ -47,7 +47,7 @@ def release_on_github(files:)
   else
     notes = release_notes_file ? ["--notes-file", release_notes_file] : ["--generate-notes"]
     sh("gh", "release", "create", tag, *files, "--repo", GITHUB_REPOSITORY, "--target", commit,
-       "--title", "Scanny #{app_version_name}", *notes)
+       "--title", tag, *notes)
   end
 end
 

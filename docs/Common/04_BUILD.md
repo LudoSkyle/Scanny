@@ -153,7 +153,7 @@ catalogue, dont les accesseurs typés n'existent pas dans `buildSrc`.
   interne, App Store Connect sans review), puis Promote la passe à tous, sans rien reconstruire : ce
   qui sort est ce qui a été testé.
 - La release GitHub porte les fichiers mêmes envoyés au store : créée sur le commit publié, ou
-  complétée si elle existe (`gh`).
+  complétée si elle existe (`gh`). Elle porte le nom de son tag, `vX.Y` (`v2.0.1`), jamais « Scanny X.Y ».
 - Les secrets des workflows (Settings > Secrets and variables > Actions) :
   - `PRIVATE_SUBMODULE_SSH_KEY` : la clé de déploiement, en lecture seule, du dépôt privé (les clés
     de signature Android et les fichiers Firebase) ;
