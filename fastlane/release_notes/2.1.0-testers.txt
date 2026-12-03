@@ -1,0 +1,9 @@
+Scanny 2.1.0 : créer depuis le presse-papiers, les logos qui ne sont pas carrés, plus d'objets pour un avis.
+
+TOUS
+• Créer : le bouton « Coller » en haut de l'éditeur remplit le code avec le texte copié. Un lien, un Wi-Fi, un contact… prend son type, tout autre texte reste un texte. Le collage s'annule depuis le message qui s'affiche.
+• Un logo plus large que haut, ou plus haut que large, garde ses proportions et reste centré dans sa marge blanche.
+• Donner votre avis : 11 objets au choix au lieu de 3.
+
+ANDROID
+• Réglages : « Me soutenir », qui ouvre la page Buy Me a Coffee de l'auteur.
