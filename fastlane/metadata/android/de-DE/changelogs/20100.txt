@@ -1,0 +1,5 @@
+Scanny 2.1.0:
+• Einfügen: ein Code aus dem kopierten Text, sein Typ erkannt (Link, Wi-Fi, Kontakt…)
+• Ein nicht quadratisches Logo behält seine Proportionen, zentriert in seinem weißen Rand
+• Mehr Themen für Feedback
+• Mich unterstützen: ein Link, um den Entwickler zu unterstützen

@@ -1,0 +1,5 @@
+Scanny 2.1.0:
+• Yapıştır: kopyalanan metinden, türü tanınarak oluşturulan bir kod (bağlantı, Wi-Fi, kişi…)
+• Kare olmayan bir logo oranlarını korur ve beyaz kenar boşluğunda ortalanır
+• Geri bildirim için daha fazla konu
+• Beni destekle: geliştiriciyi desteklemek için bir bağlantı

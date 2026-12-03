@@ -1,0 +1,5 @@
+Scanny 2.1.0:
+• Incolla: un codice creato dal testo copiato, con il suo tipo riconosciuto (link, Wi-Fi, contatto…)
+• Un logo non quadrato mantiene le sue proporzioni, centrato nel suo margine bianco
+• Più argomenti per inviare un feedback
+• Sostienimi: un link per sostenere l'autore
