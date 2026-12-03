@@ -38,6 +38,7 @@ import fr.skyle.scanny.resources.ic_auto_delete
 import fr.skyle.scanny.resources.ic_cameraswitch
 import fr.skyle.scanny.resources.ic_chat
 import fr.skyle.scanny.resources.ic_chevron_right
+import fr.skyle.scanny.resources.ic_coffee
 import fr.skyle.scanny.resources.ic_content_copy
 import fr.skyle.scanny.resources.ic_control_point_duplicate
 import fr.skyle.scanny.resources.ic_domain
@@ -64,6 +65,7 @@ import fr.skyle.scanny.resources.settings
 import fr.skyle.scanny.resources.skip_consecutive_duplicates
 import fr.skyle.scanny.resources.star_project
 import fr.skyle.scanny.resources.support
+import fr.skyle.scanny.resources.support_me
 import fr.skyle.scanny.resources.use_front_camera
 import fr.skyle.scanny.resources.vibrate_after_scan
 import fr.skyle.scanny.ui.core.preview.AppScreenPreview
@@ -83,11 +85,13 @@ fun SettingsScreen(
     versionName: String,
     build: String,
     isRateAppAvailable: Boolean,
+    isSupportMeAvailable: Boolean,
     snackbarState: SCSnackbarState,
     onBackClicked: () -> Unit,
     onSettingChanged: (setting: ScanSetting, isEnabled: Boolean) -> Unit,
     onHistorySettingChanged: (setting: HistorySetting, isEnabled: Boolean) -> Unit,
     onHistoryRetentionChanged: (retention: HistoryRetention) -> Unit,
+    onSupportMeClicked: () -> Unit,
     onStarProjectClicked: () -> Unit,
     onFeedbackClicked: () -> Unit,
     onFormatsClicked: () -> Unit,
@@ -265,6 +269,18 @@ fun SettingsScreen(
                 title = stringResource(Res.string.support),
                 style = SCCardDefaults.Style.LIGHT,
             ) {
+                if (isSupportMeAvailable) {
+                    SettingsActionRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        icon = painterResource(Res.drawable.ic_coffee),
+                        title = stringResource(Res.string.support_me),
+                        trailingIcon = painterResource(Res.drawable.ic_open_in_new),
+                        onClick = onSupportMeClicked,
+                    )
+
+                    SettingsRowDivider(modifier = Modifier.fillMaxWidth())
+                }
+
                 SettingsActionRow(
                     modifier = Modifier.fillMaxWidth(),
                     icon = painterResource(Res.drawable.ic_star),
@@ -351,11 +367,13 @@ private fun PreviewSettingsScreen() {
             versionName = "2.0",
             build = "20",
             isRateAppAvailable = true,
+            isSupportMeAvailable = true,
             snackbarState = rememberSCSnackbarState(),
             onBackClicked = {},
             onSettingChanged = { _, _ -> },
             onHistorySettingChanged = { _, _ -> },
             onHistoryRetentionChanged = {},
+            onSupportMeClicked = {},
             onStarProjectClicked = {},
             onFeedbackClicked = {},
             onFormatsClicked = {},
