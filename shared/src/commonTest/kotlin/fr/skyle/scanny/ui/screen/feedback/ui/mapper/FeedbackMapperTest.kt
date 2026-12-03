@@ -17,4 +17,13 @@ class FeedbackMapperTest {
             actual = link,
         )
     }
+
+    @Test
+    fun `each subject has its own tag`() {
+        // When
+        val tags = FeedbackSubject.entries.map { subject -> subject.tag }
+
+        // Then
+        assertEquals(expected = tags.distinct(), actual = tags)
+    }
 }

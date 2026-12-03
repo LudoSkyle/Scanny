@@ -179,8 +179,16 @@
     <string name="favorites">Favoritos</string>
     <string name="fax">Fax</string>
     <string name="feedback">Tu opinión</string>
+    <string name="feedback_about_app_design">El aspecto de la app</string>
+    <string name="feedback_about_bug">Un error o un cierre inesperado</string>
+    <string name="feedback_about_code_style">El estilo de un código (colores, formas, logo)</string>
+    <string name="feedback_about_creation">La creación de un código</string>
+    <string name="feedback_about_history">El historial</string>
+    <string name="feedback_about_idea">Una idea o una sugerencia</string>
     <string name="feedback_about_other">Otra cosa</string>
     <string name="feedback_about_scan">El escaneo</string>
+    <string name="feedback_about_sharing">Compartir y guardar un código</string>
+    <string name="feedback_about_translation">La traducción</string>
     <string name="feedback_about_type_detection">La detección del tipo de un código</string>
     <string name="fill_content_to_see_code">Completa el contenido para ver el código.</string>
     <string name="finish">Terminar</string>
