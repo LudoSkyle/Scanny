@@ -61,7 +61,9 @@ private suspend fun readLogo(
         } catch (exception: CancellationException) {
             throw exception
         } catch (exception: Exception) {
-            Logger.w(throwable = exception) { "Failed to read the image $uri" }
+            // Its type tells which format the phone cannot read, in the logs of the error
+            val type = context.contentResolver.getType(uri)
+            Logger.w(throwable = exception) { "Failed to read the image $uri, of type $type" }
             LogoPickResult.Unreadable
         }
     }
