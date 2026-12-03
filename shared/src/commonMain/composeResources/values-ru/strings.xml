@@ -191,8 +191,16 @@
     <string name="favorites">Избранное</string>
     <string name="fax">Факс</string>
     <string name="feedback">Отзыв</string>
+    <string name="feedback_about_app_design">Внешний вид приложения</string>
+    <string name="feedback_about_bug">Ошибка или сбой</string>
+    <string name="feedback_about_code_style">Стиль кода (цвета, формы, логотип)</string>
+    <string name="feedback_about_creation">Создание кода</string>
+    <string name="feedback_about_history">История</string>
+    <string name="feedback_about_idea">Идея или предложение</string>
     <string name="feedback_about_other">Другое</string>
     <string name="feedback_about_scan">Сканирование</string>
+    <string name="feedback_about_sharing">Отправка и сохранение кода</string>
+    <string name="feedback_about_translation">Перевод</string>
     <string name="feedback_about_type_detection">Определение типа кода</string>
     <string name="fill_content_to_see_code">Заполните содержимое, чтобы увидеть код.</string>
     <string name="finish">Готово</string>

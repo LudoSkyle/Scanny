@@ -173,8 +173,16 @@
     <string name="favorites">收藏</string>
     <string name="fax">传真</string>
     <string name="feedback">反馈</string>
+    <string name="feedback_about_app_design">应用的外观</string>
+    <string name="feedback_about_bug">错误或崩溃</string>
+    <string name="feedback_about_code_style">码的样式（颜色、形状、Logo）</string>
+    <string name="feedback_about_creation">创建码</string>
+    <string name="feedback_about_history">历史记录</string>
+    <string name="feedback_about_idea">想法或建议</string>
     <string name="feedback_about_other">其他</string>
     <string name="feedback_about_scan">扫描</string>
+    <string name="feedback_about_sharing">分享和保存码</string>
+    <string name="feedback_about_translation">翻译</string>
     <string name="feedback_about_type_detection">码类型的识别</string>
     <string name="fill_content_to_see_code">填写内容即可看到码。</string>
     <string name="finish">完成</string>
