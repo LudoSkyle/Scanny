@@ -10,6 +10,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import fr.skyle.scanny.designsystem.core.snackbar.rememberSCSnackbarState
+import fr.skyle.scanny.platform.app.isSupportMeAvailable
 import fr.skyle.scanny.platform.app.rateAppLinks
 import fr.skyle.scanny.resources.Res
 import fr.skyle.scanny.resources.no_app_to_open
@@ -62,11 +63,13 @@ fun SettingsRoute(
         versionName = uiState.versionName,
         build = uiState.build,
         isRateAppAvailable = rateAppLinks.isNotEmpty(),
+        isSupportMeAvailable = isSupportMeAvailable,
         snackbarState = snackbarState,
         onBackClicked = navigateBack,
         onSettingChanged = viewModel::onSettingChanged,
         onHistorySettingChanged = viewModel::onHistorySettingChanged,
         onHistoryRetentionChanged = viewModel::onHistoryRetentionChanged,
+        onSupportMeClicked = { openLinks(listOf(ScannyLinks.BUY_ME_A_COFFEE)) },
         onStarProjectClicked = { openLinks(listOf(ScannyLinks.GITHUB)) },
         onFeedbackClicked = navigateToFeedback,
         onFormatsClicked = navigateToFormats,

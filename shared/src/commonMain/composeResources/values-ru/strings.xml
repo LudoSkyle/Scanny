@@ -435,6 +435,7 @@
     <string name="street">Улица</string>
     <string name="subject">Тема</string>
     <string name="support">Поддержка</string>
+    <string name="support_me">Поддержать меня</string>
     <string name="svg_saved">SVG-изображение сохранено</string>
     <string name="text">Текст</string>
     <string name="the_code">Код</string>

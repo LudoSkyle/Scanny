@@ -411,6 +411,7 @@
     <string name="street">도로명 주소</string>
     <string name="subject">제목</string>
     <string name="support">지원</string>
+    <string name="support_me">개발자 후원하기</string>
     <string name="svg_saved">SVG 이미지를 저장했습니다</string>
     <string name="text">텍스트</string>
     <string name="the_code">코드</string>

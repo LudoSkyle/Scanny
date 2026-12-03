@@ -419,6 +419,7 @@
     <string name="street">Sokak</string>
     <string name="subject">Konu</string>
     <string name="support">Destek</string>
+    <string name="support_me">Beni destekle</string>
     <string name="svg_saved">SVG görseli kaydedildi</string>
     <string name="text">Metin</string>
     <string name="the_code">Kod</string>
