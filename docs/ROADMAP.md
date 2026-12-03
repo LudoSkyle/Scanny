@@ -83,6 +83,8 @@ Chaque lot est livré par une pull request vers `develop` (voir la section Git d
   - [x] Un logo qui n'est pas carré, centré dans sa marge blanche et sans être déformé
   - [x] Plus d'objets pour un avis : la création, le style d'un code, le partage, l'historique,
         l'apparence de l'app, la traduction, un bug, une idée *(les étiquettes déjà en place gardées)*
+  - [x] « Me soutenir » dans les réglages, vers la page Buy Me a Coffee de l'auteur *(Android seulement :
+        App Review refuse un pourboire hors de l'achat intégré)*
 - Version future, nouveaux types de contenu, lus puis créés (décidé le 2026-11-23, pour plus tard) :
   - paiements : virement SEPA (EPC QR, `BCD…`, le plus utile en France), QR-facture suisse (`SPC…`),
     Pix, UPI (`upi://pay`) et les QR marchands EMVCo, autres cryptomonnaies (`ethereum:`, Litecoin,

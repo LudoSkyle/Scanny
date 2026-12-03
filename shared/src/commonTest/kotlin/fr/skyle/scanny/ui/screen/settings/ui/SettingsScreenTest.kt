@@ -22,6 +22,7 @@ import fr.skyle.scanny.resources.raw_content_after_scan
 import fr.skyle.scanny.resources.retention_forever
 import fr.skyle.scanny.resources.retention_one_month
 import fr.skyle.scanny.resources.scan_preferences
+import fr.skyle.scanny.resources.support_me
 import fr.skyle.scanny.resources.version_and_build
 import fr.skyle.scanny.resources.code_formats
 import fr.skyle.scanny.resources.faq
@@ -106,6 +107,38 @@ internal class SettingsScreenTest : ComposeTest() {
     }
 
     @Test
+    fun `the author is supported from its row where it is offered`() = runComposeUiTest {
+        // Given
+        var supportCount = 0
+        setContent {
+            settingsScreen(
+                isSupportMeAvailable = true,
+                onSupportMeClicked = { supportCount++ },
+            )
+        }
+
+        // When
+        onNodeWithText(getString(Res.string.support_me)).performScrollTo().performClick()
+
+        // Then
+        assertEquals(
+            expected = 1,
+            actual = supportCount,
+        )
+    }
+
+    @Test
+    fun `the author is not supported where it is not offered`() = runComposeUiTest {
+        // When
+        setContent {
+            settingsScreen(isSupportMeAvailable = false)
+        }
+
+        // Then
+        onNodeWithText(getString(Res.string.support_me)).assertDoesNotExist()
+    }
+
+    @Test
     fun `the formats of codes open from the faq`() = runComposeUiTest {
         // Given
         var formatsCount = 0
@@ -150,6 +183,8 @@ internal class SettingsScreenTest : ComposeTest() {
         onHistoryRetentionChanged: (HistoryRetention) -> Unit = {},
         onFeedbackClicked: () -> Unit = {},
         onFormatsClicked: () -> Unit = {},
+        isSupportMeAvailable: Boolean = false,
+        onSupportMeClicked: () -> Unit = {},
     ) {
         SCTheme {
             SettingsScreen(
@@ -170,11 +205,13 @@ internal class SettingsScreenTest : ComposeTest() {
                 versionName = "2.0",
                 build = "20",
                 isRateAppAvailable = false,
+                isSupportMeAvailable = isSupportMeAvailable,
                 snackbarState = rememberSCSnackbarState(),
                 onBackClicked = {},
                 onSettingChanged = onSettingChanged,
                 onHistorySettingChanged = { _, _ -> },
                 onHistoryRetentionChanged = onHistoryRetentionChanged,
+                onSupportMeClicked = onSupportMeClicked,
                 onStarProjectClicked = {},
                 onFeedbackClicked = onFeedbackClicked,
                 onFormatsClicked = onFormatsClicked,
