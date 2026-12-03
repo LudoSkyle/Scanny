@@ -1,0 +1,5 @@
+Scanny 2.1.0:
+• Pegar: un código creado a partir del texto copiado, con su tipo reconocido (enlace, Wi-Fi, contacto…)
+• Un logo que no es cuadrado conserva sus proporciones, centrado en su margen blanco
+• Más temas para dar tu opinión
+• Apóyame: un enlace para apoyar al autor

@@ -1,0 +1,5 @@
+Scanny 2.1.0:
+• Colar: um código criado a partir do texto copiado, com o tipo reconhecido (link, Wi-Fi, contato…)
+• Um logo que não é quadrado mantém suas proporções, centralizado na margem branca
+• Mais assuntos para dar sua opinião
+• Me apoie: um link para apoiar o autor

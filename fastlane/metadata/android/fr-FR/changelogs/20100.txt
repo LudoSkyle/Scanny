@@ -1,0 +1,5 @@
+Scanny 2.1.0 :
+• Coller : un code créé à partir du texte copié, son type reconnu (lien, Wi-Fi, contact…)
+• Un logo qui n'est pas carré garde ses proportions, centré dans sa marge blanche
+• Plus d'objets pour donner votre avis
+• Me soutenir : un lien pour soutenir l'auteur

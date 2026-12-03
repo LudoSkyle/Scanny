@@ -1,0 +1,5 @@
+Scanny 2.1.0:
+• Paste: a code created from the copied text, its type recognized (link, Wi-Fi, contact…)
+• A logo that is not square keeps its proportions, centered in its white margin
+• More subjects to give your feedback
+• Support me: a link to support the author
