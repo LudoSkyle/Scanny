@@ -1,0 +1,5 @@
+Scanny 2.1.0:
+• Plakken: een code gemaakt van de gekopieerde tekst, met het type herkend (link, wifi, contact…)
+• Een logo dat niet vierkant is behoudt zijn verhoudingen, gecentreerd in zijn witte marge
+• Meer onderwerpen om feedback te geven
+• Steun mij: een link om de maker te steunen
