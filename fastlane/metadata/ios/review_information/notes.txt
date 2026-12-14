@@ -7,6 +7,8 @@ Bitcoin: "bitcoin:" (with a colon) is the name of a link format, like "https:" f
 - Scanning: when the camera reads such a QR code, Scanny displays its content as plain text (the address, and the amount, label and message if present). The user can copy or share that text. The "Open in a wallet" button passes the link to iOS, which opens a Bitcoin wallet app if the user has installed one; otherwise nothing happens.
 - Creating: the user types an address (and optionally an amount, label or message), and Scanny draws the corresponding QR code image, which the user can show or share. It is the same as writing down one's own bank details for someone else.
 
+The "Bitcoin" type is only a preset that makes filling in the code faster: it lays out the address, amount, label and message fields and assembles them into the "bitcoin:..." text. The QR code itself still contains nothing but that text. Typing the same "bitcoin:..." line with the "Text" type produces exactly the same QR code, just as the "Text" type can produce any other kind of QR code (a web link, a Wi-Fi network, a contact card...).
+
 Scanny does not hold or create any wallet, private key, balance or funds. It sends no transaction, connects to no cryptocurrency service or exchange, and offers no buying, selling, trading, mining or exchange of Bitcoin or of any other cryptocurrency. No payment can be made from Scanny.
 
 To see it: tap the + button on the scan screen, choose "Bitcoin", type any address, and the QR code is displayed. Scanning that code shows the same information as text.
